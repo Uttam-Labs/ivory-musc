@@ -213,7 +213,7 @@ export function CartPage({ content }: { content?: CartPageCopy }) {
                           <button
                             type="button"
                             aria-label={`Increase ${line.merchandise.product.title} quantity`}
-                            disabled={updating || !line.merchandise.availableForSale || (line.merchandise.quantityAvailable !== null && line.quantity >= line.merchandise.quantityAvailable)}
+                            disabled={updating}
                             onClick={() => changeLine(line.id, line.quantity + 1)}
                           ><Plus size={14} /></button>
                         </div>}

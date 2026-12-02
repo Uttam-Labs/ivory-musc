@@ -82,8 +82,8 @@ export function ProductDetails({ product, sampleProduct, initialSelection, setti
         .join(" and ")
     : "";
   const isOutOfStock = Boolean(variant && !variant.availableForSale);
-  const maxQuantity = variant?.quantityAvailable ?? 999999;
-  const effectiveQuantity = Math.min(quantity, maxQuantity);
+  const maxQuantity = 999999;
+  const effectiveQuantity = quantity;
   const galleryImages = useMemo(() => {
     const images = [product.featuredImage, ...product.images.nodes, ...product.variants.nodes.map((item) => item.image)];
     return images

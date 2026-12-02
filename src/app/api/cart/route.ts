@@ -42,17 +42,6 @@ const buyerIp = (request: Request) =>
   undefined;
 const normalizedAttributeKey = (key: string) => key.replace(/^_+/, "").trim().toLowerCase();
 
-async function availableQuantity(merchandiseId: string) {
-  const { node } = await shopifyFetch<{ node: { quantityAvailable: number | null; availableForSale: boolean } | null }>({
-    query: `#graphql query VariantAvailability($id: ID!) { node(id: $id) { ... on ProductVariant { availableForSale quantityAvailable } } }`,
-    variables: { id: merchandiseId },
-    revalidate: false,
-    tags: [],
-  });
-  if (!node?.availableForSale) return 0;
-  return node.quantityAvailable ?? Number.MAX_SAFE_INTEGER;
-}
-
 export async function GET(request: Request) {
   const cartId = new URL(request.url).searchParams.get("id");
   if (!cartId) return NextResponse.json({ cart: null });
@@ -91,8 +80,6 @@ export async function POST(request: Request) {
   try {
     const body = bodySchema.parse(await request.json());
     const isSample = body.attributes?.some((attribute) => normalizedAttributeKey(attribute.key) === "type" && attribute.value.toLowerCase() === "sample") || false;
-    if (!isSample && body.quantity > await availableQuantity(body.merchandiseId))
-      return NextResponse.json({ error: "The requested quantity is not available in stock." }, { status: 400 });
     if (isSample && body.quantity !== 1)
       return NextResponse.json({ error: "Only one sample can be purchased." }, { status: 400 });
     if (isSample && body.cartId) {
@@ -192,8 +179,6 @@ export async function PATCH(request: Request) {
       const sample = line?.attributes.some((attribute) => normalizedAttributeKey(attribute.key) === "type" && attribute.value.toLowerCase() === "sample");
       if (sample && body.quantity !== 1)
         return NextResponse.json({ error: "Sample quantity cannot be changed." }, { status: 400 });
-      if (!sample && body.quantity > await availableQuantity(line.merchandise.id))
-        return NextResponse.json({ error: "The requested quantity is not available in stock." }, { status: 400 });
     }
     const result = body.action === "update"
       ? (

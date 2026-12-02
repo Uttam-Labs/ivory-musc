@@ -794,7 +794,7 @@ export function Header({
                           aria-label={`${line.merchandise.product.title} quantity`}
                           type="number"
                           min={1}
-                          max={line.merchandise.quantityAvailable ?? 999999}
+                          max={999999}
                           defaultValue={line.quantity}
                           disabled={updatingLines.includes(line.id)}
                           onKeyDown={(event) => {
@@ -803,7 +803,7 @@ export function Header({
                           }}
                           onBlur={(event) => {
                             const next = Math.min(
-                              line.merchandise.quantityAvailable ?? 999999,
+                              999999,
                               Math.max(
                                 1,
                                 Number.parseInt(
@@ -822,9 +822,7 @@ export function Header({
                           type="button"
                           aria-label={`Increase ${line.merchandise.product.title} quantity`}
                           disabled={
-                            updatingLines.includes(line.id) ||
-                            !line.merchandise.availableForSale ||
-                            (line.merchandise.quantityAvailable !== null && line.quantity >= line.merchandise.quantityAvailable)
+                            updatingLines.includes(line.id)
                           }
                           onClick={() =>
                             changeCartLine(line.id, line.quantity + 1)

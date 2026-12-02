@@ -202,8 +202,8 @@ function ProductQuickView({
     .filter((image) => image.url !== activeImage?.url)
     .slice(0, 3);
   const sampleVariant = sampleProduct?.variants.nodes.find((item) => item.availableForSale);
-  const maxQuantity = variant?.quantityAvailable ?? 999999;
-  const effectiveQuantity = Math.min(quantity, maxQuantity);
+  const maxQuantity = 999999;
+  const effectiveQuantity = quantity;
   const sampleSizeText = detailsSettings?.sampleSizeText || "Sample size is 10cm x 15cm";
   const sampleShippingNote =
     detailsSettings?.sampleShippingNote || "$3 AUD per sample, excluding shipping";
