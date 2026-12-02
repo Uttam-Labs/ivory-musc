@@ -209,7 +209,21 @@ export function CartPage({ content }: { content?: CartPageCopy }) {
                             disabled={updating || line.quantity <= 1}
                             onClick={() => changeLine(line.id, line.quantity - 1)}
                           ><Minus size={14} /></button>
-                          <span>{line.quantity}</span>
+                          <input
+                            key={`${line.id}-${line.quantity}`}
+                            type="text"
+                            inputMode="numeric"
+                            pattern="[0-9]*"
+                            aria-label={`${copy.quantityLabel} for ${line.merchandise.product.title}`}
+                            defaultValue={line.quantity}
+                            disabled={updating}
+                            onChange={(event) => { event.currentTarget.value = event.currentTarget.value.replace(/\D/g, "").slice(0, 6); }}
+                            onBlur={(event) => {
+                              const nextQuantity = Math.min(999999, Math.max(1, Number.parseInt(event.currentTarget.value, 10) || 1));
+                              event.currentTarget.value = String(nextQuantity);
+                              if (nextQuantity !== line.quantity) void changeLine(line.id, nextQuantity);
+                            }}
+                          />
                           <button
                             type="button"
                             aria-label={`Increase ${line.merchandise.product.title} quantity`}

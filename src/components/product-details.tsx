@@ -64,7 +64,7 @@ export function ProductDetails({ product, sampleProduct, initialSelection, setti
   });
   const [manualImage, setManualImage] = useState<string | null>(null);
   const [zoomOpen, setZoomOpen] = useState(false);
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setQuantity] = useState("1");
   const [sampleAction, setSampleAction] = useState<"idle" | "loading" | "error">("idle");
   const [action, setAction] = useState<"idle" | "cart" | "buy" | "added" | "error">("idle");
   const submitting = useRef(false);
@@ -83,7 +83,7 @@ export function ProductDetails({ product, sampleProduct, initialSelection, setti
     : "";
   const isOutOfStock = Boolean(variant && !variant.availableForSale);
   const maxQuantity = 999999;
-  const effectiveQuantity = quantity;
+  const effectiveQuantity = Math.min(maxQuantity, Math.max(1, Number.parseInt(quantity, 10) || 1));
   const galleryImages = useMemo(() => {
     const images = [product.featuredImage, ...product.images.nodes, ...product.variants.nodes.map((item) => item.image)];
     return images
@@ -231,7 +231,7 @@ export function ProductDetails({ product, sampleProduct, initialSelection, setti
             <div className={isColor(option.name) ? styles.colorOptions : styles.optionList}>{getCompatibleOptionValues(option, optionIndex, productOptions, product.variants.nodes, selected).map((value) => isColor(option.name) ? <button key={value.id} type="button" title={value.name} aria-label={`${option.name}: ${value.name}`} aria-pressed={selected[option.name] === value.name} className={`${styles.swatch} ${selected[option.name] === value.name ? styles.selectedSwatch : ""}`} onClick={() => choose(option.name, value.name)}><span style={swatchStyle(value)} /><small>{value.name}</small></button> : <button key={value.id} type="button" aria-pressed={selected[option.name] === value.name} className={`${styles.optionButton} ${selected[option.name] === value.name ? styles.selectedOption : ""}`} onClick={() => choose(option.name, value.name)}>{value.name}</button>)}</div>
           </fieldset>)}
           <div className={`${styles.purchaseRow} product-details__purchase-row`}>
-            <div className="product-details__options">{settings?.quantityLabel && <span className={`${styles.fieldLabel} option-label`}>{settings.quantityLabel}</span>}<div className={`${styles.quantityPicker} product-details__quantity`}><button disabled={effectiveQuantity <= 1} onClick={() => setQuantity((value) => Math.max(1, Math.min(value, maxQuantity) - 1))} aria-label={copy.decreaseQuantityLabel}><Minus size={15} /></button><output>{effectiveQuantity}</output><button disabled={effectiveQuantity >= maxQuantity} onClick={() => setQuantity((value) => Math.min(maxQuantity, Math.min(value, maxQuantity) + 1))} aria-label={copy.increaseQuantityLabel}><Plus size={15} /></button></div></div>
+            <div className="product-details__options">{settings?.quantityLabel && <label className={`${styles.fieldLabel} option-label`} htmlFor="product-quantity">{settings.quantityLabel}</label>}<div className={`${styles.quantityPicker} product-details__quantity`}><button type="button" disabled={effectiveQuantity <= 1} onClick={() => setQuantity(String(Math.max(1, effectiveQuantity - 1)))} aria-label={copy.decreaseQuantityLabel}><Minus size={15} /></button><input id="product-quantity" aria-label={settings?.quantityLabel || "Quantity"} type="text" inputMode="numeric" pattern="[0-9]*" value={quantity} onChange={(event) => setQuantity(event.target.value.replace(/\D/g, "").slice(0, 6))} onBlur={() => setQuantity(String(effectiveQuantity))} /><button type="button" disabled={effectiveQuantity >= maxQuantity} onClick={() => setQuantity(String(Math.min(maxQuantity, effectiveQuantity + 1)))} aria-label={copy.increaseQuantityLabel}><Plus size={15} /></button></div></div>
             <div className={`${styles.total} product-details__total`}>{settings?.totalLabel && <span>{settings.totalLabel}</span>}<strong>{formatMoney(total)}</strong></div>
             {settings?.minimumPurchaseText && <p>{settings.minimumPurchaseText}</p>}
           </div>

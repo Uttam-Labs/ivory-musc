@@ -120,7 +120,7 @@ function ProductQuickView({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [selected, setSelected] = useState<Record<string, string>>({});
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setQuantity] = useState("1");
   const [action, setAction] = useState<"idle" | "cart" | "buy" | "added">("idle");
   const [sampleAction, setSampleAction] = useState<"idle" | "loading" | "error">("idle");
   const submitting = useRef(false);
@@ -203,7 +203,7 @@ function ProductQuickView({
     .slice(0, 3);
   const sampleVariant = sampleProduct?.variants.nodes.find((item) => item.availableForSale);
   const maxQuantity = 999999;
-  const effectiveQuantity = quantity;
+  const effectiveQuantity = Math.min(maxQuantity, Math.max(1, Number.parseInt(quantity, 10) || 1));
   const sampleSizeText = detailsSettings?.sampleSizeText || "Sample size is 10cm x 15cm";
   const sampleShippingNote =
     detailsSettings?.sampleShippingNote || "$3 AUD per sample, excluding shipping";
@@ -433,9 +433,9 @@ function ProductQuickView({
               <div className={styles.quantityRow}>
                 <span>{copy.quantityLabel}</span>
                 <div className={styles.quantityPicker}>
-                  <button disabled={effectiveQuantity <= 1} onClick={() => setQuantity((value) => Math.max(1, Math.min(value, maxQuantity) - 1))} aria-label={copy.decreaseQuantityLabel}><Minus size={14} /></button>
-                  <output>{effectiveQuantity}</output>
-                  <button disabled={effectiveQuantity >= maxQuantity} onClick={() => setQuantity((value) => Math.min(maxQuantity, Math.min(value, maxQuantity) + 1))} aria-label={copy.increaseQuantityLabel}><Plus size={14} /></button>
+                  <button type="button" disabled={effectiveQuantity <= 1} onClick={() => setQuantity(String(Math.max(1, effectiveQuantity - 1)))} aria-label={copy.decreaseQuantityLabel}><Minus size={14} /></button>
+                  <input aria-label={copy.quantityLabel || "Quantity"} type="text" inputMode="numeric" pattern="[0-9]*" value={quantity} onChange={(event) => setQuantity(event.target.value.replace(/\D/g, "").slice(0, 6))} onBlur={() => setQuantity(String(effectiveQuantity))} />
+                  <button type="button" disabled={effectiveQuantity >= maxQuantity} onClick={() => setQuantity(String(Math.min(maxQuantity, effectiveQuantity + 1)))} aria-label={copy.increaseQuantityLabel}><Plus size={14} /></button>
                 </div>
                 {variant && <strong>{formatMoney({ amount: String(Number(variant.price.amount) * effectiveQuantity), currencyCode: variant.price.currencyCode })}</strong>}
               </div>
