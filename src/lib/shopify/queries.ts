@@ -45,7 +45,7 @@ export const PRODUCT_QUERY = `#graphql
       }
       variants(first: 250) {
         nodes {
-          id title availableForSale quantityAvailable
+          id title availableForSale
           price { amount currencyCode }
           compareAtPrice { amount currencyCode }
           image { url altText width height }
@@ -112,7 +112,7 @@ export const CART_FRAGMENT = `#graphql
   fragment CartDetails on Cart {
     id checkoutUrl totalQuantity
     cost { subtotalAmount { amount currencyCode } totalAmount { amount currencyCode } }
-    lines(first: 100) { nodes { id quantity attributes { key value } cost { amountPerQuantity { amount currencyCode } totalAmount { amount currencyCode } } merchandise { ... on ProductVariant { id title availableForSale quantityAvailable selectedOptions { name value } price { amount currencyCode } compareAtPrice { amount currencyCode } image { url altText width height } product { handle title } } } } }
+    lines(first: 100) { nodes { id quantity attributes { key value } cost { amountPerQuantity { amount currencyCode } totalAmount { amount currencyCode } } merchandise { ... on ProductVariant { id title availableForSale selectedOptions { name value } price { amount currencyCode } compareAtPrice { amount currencyCode } image { url altText width height } product { handle title } } } } }
   }
 `;
 
