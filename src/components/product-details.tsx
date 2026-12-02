@@ -82,6 +82,8 @@ export function ProductDetails({ product, sampleProduct, initialSelection, setti
         .join(" and ")
     : "";
   const isOutOfStock = Boolean(variant && !variant.availableForSale);
+  const maxQuantity = variant?.quantityAvailable ?? 999999;
+  const effectiveQuantity = Math.min(quantity, maxQuantity);
   const galleryImages = useMemo(() => {
     const images = [product.featuredImage, ...product.images.nodes, ...product.variants.nodes.map((item) => item.image)];
     return images
@@ -91,7 +93,7 @@ export function ProductDetails({ product, sampleProduct, initialSelection, setti
   const activeImage = manualImage ? galleryImages.find((image) => image.url === manualImage) || product.featuredImage : variant?.image || product.featuredImage || galleryImages[0];
   const thumbnailImages = galleryImages.filter((image) => image.url !== activeImage?.url);
   const price = variant?.price || product.priceRange.minVariantPrice;
-  const total = { ...price, amount: String(Number(price.amount) * quantity) };
+  const total = { ...price, amount: String(Number(price.amount) * effectiveQuantity) };
   const specifications = [[settings?.compositionLabel, product.composition?.value], [settings?.weightLabel, displayFabricWeight(product, variant)], [settings?.widthLabel, formatWidth(product.fabricWidth?.value)], [settings?.careLabel, product.care?.value]].filter((item): item is [string, string] => Boolean(item[0] && item[1]));
   const sampleVariant = sampleProduct?.variants.nodes.find((item) => item.availableForSale);
   const breadcrumbItems = [
@@ -143,7 +145,7 @@ export function ProductDetails({ product, sampleProduct, initialSelection, setti
         body: JSON.stringify({
           cartId: localStorage.getItem("shopify-cart-id"),
           merchandiseId: variant.id,
-          quantity,
+          quantity: effectiveQuantity,
           attributes: lineAttributes.length ? lineAttributes : undefined,
         }),
       });
@@ -229,7 +231,7 @@ export function ProductDetails({ product, sampleProduct, initialSelection, setti
             <div className={isColor(option.name) ? styles.colorOptions : styles.optionList}>{getCompatibleOptionValues(option, optionIndex, productOptions, product.variants.nodes, selected).map((value) => isColor(option.name) ? <button key={value.id} type="button" title={value.name} aria-label={`${option.name}: ${value.name}`} aria-pressed={selected[option.name] === value.name} className={`${styles.swatch} ${selected[option.name] === value.name ? styles.selectedSwatch : ""}`} onClick={() => choose(option.name, value.name)}><span style={swatchStyle(value)} /><small>{value.name}</small></button> : <button key={value.id} type="button" aria-pressed={selected[option.name] === value.name} className={`${styles.optionButton} ${selected[option.name] === value.name ? styles.selectedOption : ""}`} onClick={() => choose(option.name, value.name)}>{value.name}</button>)}</div>
           </fieldset>)}
           <div className={`${styles.purchaseRow} product-details__purchase-row`}>
-            <div className="product-details__options">{settings?.quantityLabel && <span className={`${styles.fieldLabel} option-label`}>{settings.quantityLabel}</span>}<div className={`${styles.quantityPicker} product-details__quantity`}><button onClick={() => setQuantity((value) => Math.max(1, value - 1))} aria-label={copy.decreaseQuantityLabel}><Minus size={15} /></button><output>{quantity}</output><button onClick={() => setQuantity((value) => Math.min(20, value + 1))} aria-label={copy.increaseQuantityLabel}><Plus size={15} /></button></div></div>
+            <div className="product-details__options">{settings?.quantityLabel && <span className={`${styles.fieldLabel} option-label`}>{settings.quantityLabel}</span>}<div className={`${styles.quantityPicker} product-details__quantity`}><button disabled={effectiveQuantity <= 1} onClick={() => setQuantity((value) => Math.max(1, Math.min(value, maxQuantity) - 1))} aria-label={copy.decreaseQuantityLabel}><Minus size={15} /></button><output>{effectiveQuantity}</output><button disabled={effectiveQuantity >= maxQuantity} onClick={() => setQuantity((value) => Math.min(maxQuantity, Math.min(value, maxQuantity) + 1))} aria-label={copy.increaseQuantityLabel}><Plus size={15} /></button></div></div>
             <div className={`${styles.total} product-details__total`}>{settings?.totalLabel && <span>{settings.totalLabel}</span>}<strong>{formatMoney(total)}</strong></div>
             {settings?.minimumPurchaseText && <p>{settings.minimumPurchaseText}</p>}
           </div>

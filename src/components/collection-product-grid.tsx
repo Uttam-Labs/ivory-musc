@@ -202,6 +202,8 @@ function ProductQuickView({
     .filter((image) => image.url !== activeImage?.url)
     .slice(0, 3);
   const sampleVariant = sampleProduct?.variants.nodes.find((item) => item.availableForSale);
+  const maxQuantity = variant?.quantityAvailable ?? 999999;
+  const effectiveQuantity = Math.min(quantity, maxQuantity);
   const sampleSizeText = detailsSettings?.sampleSizeText || "Sample size is 10cm x 15cm";
   const sampleShippingNote =
     detailsSettings?.sampleShippingNote || "$3 AUD per sample, excluding shipping";
@@ -242,7 +244,7 @@ function ProductQuickView({
         body: JSON.stringify({
           cartId,
           merchandiseId: variant.id,
-          quantity,
+          quantity: effectiveQuantity,
           attributes: attributes.length ? attributes : undefined,
         }),
       });
@@ -431,11 +433,11 @@ function ProductQuickView({
               <div className={styles.quantityRow}>
                 <span>{copy.quantityLabel}</span>
                 <div className={styles.quantityPicker}>
-                  <button onClick={() => setQuantity((value) => Math.max(1, value - 1))} aria-label={copy.decreaseQuantityLabel}><Minus size={14} /></button>
-                  <output>{quantity}</output>
-                  <button onClick={() => setQuantity((value) => Math.min(20, value + 1))} aria-label={copy.increaseQuantityLabel}><Plus size={14} /></button>
+                  <button disabled={effectiveQuantity <= 1} onClick={() => setQuantity((value) => Math.max(1, Math.min(value, maxQuantity) - 1))} aria-label={copy.decreaseQuantityLabel}><Minus size={14} /></button>
+                  <output>{effectiveQuantity}</output>
+                  <button disabled={effectiveQuantity >= maxQuantity} onClick={() => setQuantity((value) => Math.min(maxQuantity, Math.min(value, maxQuantity) + 1))} aria-label={copy.increaseQuantityLabel}><Plus size={14} /></button>
                 </div>
-                {variant && <strong>{formatMoney({ amount: String(Number(variant.price.amount) * quantity), currencyCode: variant.price.currencyCode })}</strong>}
+                {variant && <strong>{formatMoney({ amount: String(Number(variant.price.amount) * effectiveQuantity), currencyCode: variant.price.currencyCode })}</strong>}
               </div>
               {!variant && <p className={styles.error}>{copy.unavailableText}</p>}
               <div className={`${styles.actions} ${sampleProduct ? "" : styles.actionsWithoutSample}`}>

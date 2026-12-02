@@ -16,7 +16,7 @@ import { customerAccountFetch } from "@/lib/customer-account/client";
 const bodySchema = z.object({
   cartId: z.string().nullable().optional(),
   merchandiseId: z.string().min(1),
-  quantity: z.number().int().min(1).max(20).default(1),
+  quantity: z.number().int().min(1).max(999999).default(1),
   attributes: z.array(z.object({ key: z.string().min(1).max(255), value: z.string().max(255) })).max(10).optional(),
 });
 const changeLineSchema = z.discriminatedUnion("action", [
@@ -24,7 +24,7 @@ const changeLineSchema = z.discriminatedUnion("action", [
     action: z.literal("update"),
     cartId: z.string().min(1),
     lineId: z.string().min(1),
-    quantity: z.number().int().min(1).max(20),
+    quantity: z.number().int().min(1).max(999999),
   }),
   z.object({
     action: z.literal("remove"),
@@ -41,6 +41,17 @@ const buyerIp = (request: Request) =>
   request.headers.get("x-real-ip") ||
   undefined;
 const normalizedAttributeKey = (key: string) => key.replace(/^_+/, "").trim().toLowerCase();
+
+async function availableQuantity(merchandiseId: string) {
+  const { node } = await shopifyFetch<{ node: { quantityAvailable: number | null; availableForSale: boolean } | null }>({
+    query: `#graphql query VariantAvailability($id: ID!) { node(id: $id) { ... on ProductVariant { availableForSale quantityAvailable } } }`,
+    variables: { id: merchandiseId },
+    revalidate: false,
+    tags: [],
+  });
+  if (!node?.availableForSale) return 0;
+  return node.quantityAvailable ?? Number.MAX_SAFE_INTEGER;
+}
 
 export async function GET(request: Request) {
   const cartId = new URL(request.url).searchParams.get("id");
@@ -80,6 +91,8 @@ export async function POST(request: Request) {
   try {
     const body = bodySchema.parse(await request.json());
     const isSample = body.attributes?.some((attribute) => normalizedAttributeKey(attribute.key) === "type" && attribute.value.toLowerCase() === "sample") || false;
+    if (!isSample && body.quantity > await availableQuantity(body.merchandiseId))
+      return NextResponse.json({ error: "The requested quantity is not available in stock." }, { status: 400 });
     if (isSample && body.quantity !== 1)
       return NextResponse.json({ error: "Only one sample can be purchased." }, { status: 400 });
     if (isSample && body.cartId) {
@@ -175,9 +188,12 @@ export async function PATCH(request: Request) {
     if (body.action === "update") {
       const current = await shopifyFetch<{ cart: Cart | null }>({ query: CART_QUERY, variables: { id: body.cartId }, revalidate: false, tags: [], buyerIp: buyerIp(request) });
       const line = current.cart?.lines.nodes.find((item) => item.id === body.lineId);
+      if (!line) return NextResponse.json({ error: "Cart item could not be found." }, { status: 404 });
       const sample = line?.attributes.some((attribute) => normalizedAttributeKey(attribute.key) === "type" && attribute.value.toLowerCase() === "sample");
       if (sample && body.quantity !== 1)
         return NextResponse.json({ error: "Sample quantity cannot be changed." }, { status: 400 });
+      if (!sample && body.quantity > await availableQuantity(line.merchandise.id))
+        return NextResponse.json({ error: "The requested quantity is not available in stock." }, { status: 400 });
     }
     const result = body.action === "update"
       ? (
