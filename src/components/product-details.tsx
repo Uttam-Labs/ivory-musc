@@ -6,6 +6,7 @@ import { Check, ChevronLeft, ChevronRight, LoaderCircle, Minus, Plus, X, ZoomIn 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CollectionProductGrid, type ProductGridContent } from "@/components/collection-product-grid";
+import { SilkCertification, type SilkCertificationSettings } from "@/components/silk-certification";
 import { SiteContainer } from "@/components/site-container";
 import { formatMoney } from "@/lib/format";
 import { SHOP_HREF } from "@/lib/navigation";
@@ -44,7 +45,7 @@ export type ProductDetailsSettings = {
   previousImageLabel?: string; nextImageLabel?: string; viewImageLabel?: string;
 };
 
-export function ProductDetails({ product, sampleProduct, initialSelection, settings, relatedHeading, relatedProducts, relatedGridContent }: { product: Product; sampleProduct: Product | null; initialSelection: Record<string, string>; settings?: ProductDetailsSettings; relatedHeading?: string; relatedProducts: Product[]; relatedGridContent?: ProductGridContent }) {
+export function ProductDetails({ product, sampleProduct, initialSelection, settings, relatedHeading, relatedProducts, relatedGridContent, certificationSettings }: { product: Product; sampleProduct: Product | null; initialSelection: Record<string, string>; settings?: ProductDetailsSettings; relatedHeading?: string; relatedProducts: Product[]; relatedGridContent?: ProductGridContent; certificationSettings?: SilkCertificationSettings | null }) {
   const copy = {
     selectedLabel: "Selected", unavailableText: "This combination is unavailable.", outOfStockText: "Out of stock",
     actionErrorText: "Please try again.", sampleErrorText: "This sample is already in your cart, or the 10-sample limit has been reached.",
@@ -222,7 +223,7 @@ export function ProductDetails({ product, sampleProduct, initialSelection, setti
           {product.descriptionHtml
             ? <div className={`${styles.description} product-description`} dangerouslySetInnerHTML={{ __html: product.descriptionHtml }} />
             : product.description && <p className={`${styles.description} product-description`}>{product.description}</p>}
-          <div className={`${styles.priceRow} product-details__price-row`}>{variant?.compareAtPrice && Number(variant.compareAtPrice.amount) > Number(price.amount) && <del>{formatMoney(variant.compareAtPrice)}</del>}<p className={`${styles.price} product-details__price`}>{formatMoney(price)}</p>{settings?.perUnitLabel && <small className="label-unit">{settings.perUnitLabel}</small>}{isOekoTexCertified(product) && <span className={styles.certification}><span>CERTIFIED</span><span>✓ OEKO-TEX® Standard 100</span></span>}</div>
+          <div className={`${styles.priceRow} product-details__price-row`}>{variant?.compareAtPrice && Number(variant.compareAtPrice.amount) > Number(price.amount) && <del>{formatMoney(variant.compareAtPrice)}</del>}<p className={`${styles.price} product-details__price`}>{formatMoney(price)}</p>{settings?.perUnitLabel && <small className="label-unit">{settings.perUnitLabel}</small>}{isOekoTexCertified(product) && <SilkCertification settings={certificationSettings} />}</div>
           {selectedVariantLabel && <div className={styles.selectionSummary} aria-live="polite">
             <p><span>{copy.selectedLabel}:</span><strong>{selectedVariantLabel}</strong></p>
           </div>}
@@ -252,7 +253,7 @@ export function ProductDetails({ product, sampleProduct, initialSelection, setti
         </div>
         </div>
       </section>
-      {relatedProducts.length > 0 && <section className={styles.related}>{relatedHeading && <h2 className="common-heading">{relatedHeading}</h2>}<div className={styles.relatedGrid}><CollectionProductGrid products={relatedProducts} content={relatedGridContent} /></div></section>}
+      {relatedProducts.length > 0 && <section className={styles.related}>{relatedHeading && <h2 className="common-heading">{relatedHeading}</h2>}<div className={styles.relatedGrid}><CollectionProductGrid products={relatedProducts} content={relatedGridContent} certificationSettings={certificationSettings} /></div></section>}
     </SiteContainer>
     {zoomOpen && activeImage && <div className={styles.lightbox} role="dialog" aria-modal="true" aria-label={`${product.title} image zoom`} onMouseDown={(event) => event.target === event.currentTarget && setZoomOpen(false)}>
       <button type="button" className={styles.lightboxClose} onClick={() => setZoomOpen(false)} aria-label={copy.closeZoomLabel}><X size={24} /></button>

@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ProductDetailsSettings } from "@/components/product-details";
 import { formatMoney } from "@/lib/format";
 import { displayFabricWeight, isOekoTexCertified } from "@/lib/shopify/product-display";
+import { SilkCertification, type SilkCertificationSettings } from "@/components/silk-certification";
 import type {
   Product,
   ProductOptionValue,
@@ -108,10 +109,12 @@ function ProductQuickView({
   handle,
   onClose,
   content,
+  certificationSettings,
 }: {
   handle: string;
   onClose: () => void;
   content?: ProductGridContent;
+  certificationSettings?: SilkCertificationSettings | null;
 }) {
   const copy = { ...fallbackContent, ...content };
   const [product, setProduct] = useState<Product | null>(null);
@@ -389,7 +392,7 @@ function ProductQuickView({
               <div className={styles.priceRow}>
                 <strong>{variant ? formatMoney(variant.price) : formatMoney(product.priceRange.minVariantPrice)}</strong>
                 <span>{copy.perUnitLabel}</span>
-                {isOekoTexCertified(product) && <span className={styles.certification}><span>CERTIFIED</span><span>✓ OEKO-TEX® Standard 100</span></span>}
+                {isOekoTexCertified(product) && <SilkCertification settings={certificationSettings} />}
               </div>
               {selectedVariantLabel && (
                 <div className={styles.selectionSummary} aria-live="polite">
@@ -501,7 +504,7 @@ function ProductQuickView({
   );
 }
 
-export function CollectionProductGrid({ products, content }: { products: Product[]; content?: ProductGridContent }) {
+export function CollectionProductGrid({ products, content, certificationSettings }: { products: Product[]; content?: ProductGridContent; certificationSettings?: SilkCertificationSettings | null }) {
   const copy = { ...fallbackContent, ...content };
   const [quickView, setQuickView] = useState<string | null>(null);
   return (
@@ -531,13 +534,13 @@ export function CollectionProductGrid({ products, content }: { products: Product
               <div className={styles.cardContent}>
                 <h2><Link href={`/products/${product.handle}`}>{product.title.toLocaleUpperCase("en-AU")}</Link></h2>
                 {specialTag && <p>{specialTag}</p>}
-                <div className={styles.cardPrice}><strong>{formatMoney(product.priceRange.minVariantPrice)} <small>{copy.perUnitLabel}</small></strong>{isOekoTexCertified(product) && <span className={styles.cardCertification}><small>CERTIFIED</small><span>✓ OEKO-TEX® Standard 100</span></span>}</div>
+                <div className={styles.cardPrice}><strong>{formatMoney(product.priceRange.minVariantPrice)} <small>{copy.perUnitLabel}</small></strong>{isOekoTexCertified(product) && <SilkCertification settings={certificationSettings} compact />}</div>
               </div>
             </article>
           );
         })}
       </div>
-      {quickView && <ProductQuickView handle={quickView} onClose={() => setQuickView(null)} content={content} />}
+      {quickView && <ProductQuickView handle={quickView} onClose={() => setQuickView(null)} content={content} certificationSettings={certificationSettings} />}
     </>
   );
 }

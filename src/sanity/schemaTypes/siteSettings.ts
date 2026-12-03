@@ -39,6 +39,20 @@ export const siteSettings = defineType({
         }),
     }),
     defineField({
+      name: "silkCertificationHeading",
+      title: "Silk certification heading",
+      description: "Shown above the certification labels next to eligible product prices.",
+      type: "string",
+      initialValue: "CERTIFIED",
+    }),
+    defineField({
+      name: "silkCertificationLabels",
+      title: "Silk certification labels",
+      description: "Comma-separated labels, shown with checkmarks. Example: GOTS, OEKO-TEX Standard 100.",
+      type: "string",
+      initialValue: "GOTS, OEKO-TEX Standard 100",
+    }),
+    defineField({
       name: "previewPasswordProtected",
       title: "Enable website password protection",
       description: "When enabled, visitors must sign in through the private preview page. Disable it to make the website publicly accessible.",

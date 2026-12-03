@@ -1,0 +1,8 @@
+.badge{display:inline-flex;flex-direction:column;gap:.35rem;margin-left:clamp(1rem,4vw,5rem);color:#262320;line-height:1.3}
+.heading{color:#777;font-size:.85em;font-weight:600;letter-spacing:.08em}
+.labels{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem}
+.label{display:inline-flex;align-items:baseline;gap:.5rem;font-size:clamp(1.25rem,1.2vw,1.8rem);white-space:nowrap}
+.labelText{text-decoration:underline dotted;text-underline-offset:.35em}
+.compact{margin-left:0}
+.compact .heading{font-size:.95rem}
+.compact .label{font-size:1.15rem}

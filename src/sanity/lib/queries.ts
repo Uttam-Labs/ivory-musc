@@ -1,5 +1,6 @@
 import { defineQuery } from "next-sanity";
 export const SITE_SETTINGS_QUERY = defineQuery(`*[_type == "siteSettings"][0]{title, description, titleTemplate, favicon, socialImage{...,alt}, keywords, locale, themeColor, allowIndex, allowFollow, hiddenProductHandles, logo, announcement, navigation, contactEmail, instagramUrl, facebookUrl, footerColumns[]{heading, links[]{label, href}}, copyright, theme}`);
+export const SILK_CERTIFICATION_SETTINGS_QUERY = defineQuery(`*[_type == "siteSettings"][0]{silkCertificationHeading, silkCertificationLabels}`);
 export const PRODUCT_VISIBILITY_QUERY = defineQuery(`*[_id == "siteSettings"][0]{hiddenProductHandles}`);
 export const HEADER_SETTINGS_QUERY = defineQuery(`*[_id == "headerSettings"][0]{title, logo, logoSizeDesktop, logoSizeMobile, navigation[]{label, href, isVisible}, showSearch, searchHref, showAccount, accountHref, showCart, cartHref, uiContent}`);
 export const FOOTER_SETTINGS_QUERY = defineQuery(`*[_id == "footerSettings"][0]{footerColumns[]{heading, links[]{label, href}}, contactHeading, contactEmail, emailPrefix, socialHeading, instagramUrl, facebookUrl, instagramLabel, facebookLabel, copyright}`);

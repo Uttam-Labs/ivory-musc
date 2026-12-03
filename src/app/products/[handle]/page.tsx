@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductDetails, type ProductDetailsSettings } from "@/components/product-details";
 import type { ProductGridContent } from "@/components/collection-product-grid";
+import type { SilkCertificationSettings } from "@/components/silk-certification";
 import { isSanityConfigured } from "@/lib/env";
 import { getHiddenProductHandles, isProductHidden } from "@/lib/product-visibility";
 import { getProduct, getProductRecommendations } from "@/lib/shopify";
 import { sanityFetch } from "@/sanity/lib/client";
-import { COLLECTION_PAGE_QUERY, PRODUCT_PAGE_QUERY } from "@/sanity/lib/queries";
+import { COLLECTION_PAGE_QUERY, PRODUCT_PAGE_QUERY, SILK_CERTIFICATION_SETTINGS_QUERY } from "@/sanity/lib/queries";
 
 type ProductPageProps = { params: Promise<{ handle: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 type ProductPageData = { sections?: Array<({ _type: "productDetailsSettings" } & ProductDetailsSettings) | { _type: "relatedProductsSettings"; heading?: string; productLimit?: number }> } | null;
@@ -17,9 +18,10 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
   const { handle } = await params;
   const [product, hiddenHandles] = await Promise.all([getProduct(handle), getHiddenProductHandles()]);
   if (!product || isProductHidden(product, hiddenHandles)) notFound();
-  const [pageData, collectionSettings, recommendations] = await Promise.all([
+  const [pageData, collectionSettings, certificationSettings, recommendations] = await Promise.all([
     isSanityConfigured ? sanityFetch<ProductPageData>(PRODUCT_PAGE_QUERY) : null,
     isSanityConfigured ? sanityFetch<{ productGridContent?: ProductGridContent } | null>(COLLECTION_PAGE_QUERY) : null,
+    isSanityConfigured ? sanityFetch<SilkCertificationSettings>(SILK_CERTIFICATION_SETTINGS_QUERY) : null,
     getProductRecommendations(product.id).catch(() => []),
   ]);
   const detailSettings = pageData?.sections?.find((section) => section._type === "productDetailsSettings") as (({ _type: "productDetailsSettings" } & ProductDetailsSettings) | undefined);
@@ -35,5 +37,5 @@ export default async function ProductPage({ params, searchParams }: ProductPageP
         Number(right.priceRange.minVariantPrice.amount),
     )
     .slice(0, relatedSettings?.productLimit || 4);
-  return <ProductDetails product={product} sampleProduct={sampleProduct} initialSelection={initialSelection} settings={detailSettings} relatedHeading={relatedSettings?.heading?.trim() || "CURATED SELECTION"} relatedProducts={relatedProducts} relatedGridContent={collectionSettings?.productGridContent} />;
+  return <ProductDetails product={product} sampleProduct={sampleProduct} initialSelection={initialSelection} settings={detailSettings} relatedHeading={relatedSettings?.heading?.trim() || "CURATED SELECTION"} relatedProducts={relatedProducts} relatedGridContent={collectionSettings?.productGridContent} certificationSettings={certificationSettings} />;
 }
