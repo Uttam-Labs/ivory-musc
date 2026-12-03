@@ -6,7 +6,7 @@ import { Check, LoaderCircle, Minus, Plus, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ProductDetailsSettings } from "@/components/product-details";
 import { formatMoney } from "@/lib/format";
-import { displayFabricWeight } from "@/lib/shopify/product-display";
+import { displayFabricWeight, hasOekoTexCertification } from "@/lib/shopify/product-display";
 import type {
   Product,
   ProductOptionValue,
@@ -389,6 +389,7 @@ function ProductQuickView({
               <div className={styles.priceRow}>
                 <strong>{variant ? formatMoney(variant.price) : formatMoney(product.priceRange.minVariantPrice)}</strong>
                 <span>{copy.perUnitLabel}</span>
+                {hasOekoTexCertification(product) && <span className={styles.certification}><span>CERTIFIED</span><span>✓ OEKO-TEX® Standard 100</span></span>}
               </div>
               {selectedVariantLabel && (
                 <div className={styles.selectionSummary} aria-live="polite">
@@ -530,7 +531,7 @@ export function CollectionProductGrid({ products, content }: { products: Product
               <div className={styles.cardContent}>
                 <h2><Link href={`/products/${product.handle}`}>{product.title.toLocaleUpperCase("en-AU")}</Link></h2>
                 {specialTag && <p>{specialTag}</p>}
-                <strong>{formatMoney(product.priceRange.minVariantPrice)} <small>{copy.perUnitLabel}</small></strong>
+                <div className={styles.cardPrice}><strong>{formatMoney(product.priceRange.minVariantPrice)} <small>{copy.perUnitLabel}</small></strong>{hasOekoTexCertification(product) && <span className={styles.cardCertification}>✓ OEKO-TEX® Standard 100</span>}</div>
               </div>
             </article>
           );

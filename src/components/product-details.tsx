@@ -9,7 +9,7 @@ import { CollectionProductGrid, type ProductGridContent } from "@/components/col
 import { SiteContainer } from "@/components/site-container";
 import { formatMoney } from "@/lib/format";
 import { SHOP_HREF } from "@/lib/navigation";
-import { displayFabricWeight } from "@/lib/shopify/product-display";
+import { displayFabricWeight, hasOekoTexCertification } from "@/lib/shopify/product-display";
 import type { Product, ProductOption, ProductOptionValue, ProductVariant } from "@/lib/shopify/types";
 import styles from "@/app/products/product-details.module.css";
 
@@ -222,7 +222,7 @@ export function ProductDetails({ product, sampleProduct, initialSelection, setti
           {product.descriptionHtml
             ? <div className={`${styles.description} product-description`} dangerouslySetInnerHTML={{ __html: product.descriptionHtml }} />
             : product.description && <p className={`${styles.description} product-description`}>{product.description}</p>}
-          <div className={`${styles.priceRow} product-details__price-row`}>{variant?.compareAtPrice && Number(variant.compareAtPrice.amount) > Number(price.amount) && <del>{formatMoney(variant.compareAtPrice)}</del>}<p className={`${styles.price} product-details__price`}>{formatMoney(price)}</p>{settings?.perUnitLabel && <small className="label-unit">{settings.perUnitLabel}</small>}</div>
+          <div className={`${styles.priceRow} product-details__price-row`}>{variant?.compareAtPrice && Number(variant.compareAtPrice.amount) > Number(price.amount) && <del>{formatMoney(variant.compareAtPrice)}</del>}<p className={`${styles.price} product-details__price`}>{formatMoney(price)}</p>{settings?.perUnitLabel && <small className="label-unit">{settings.perUnitLabel}</small>}{hasOekoTexCertification(product) && <span className={styles.certification}><span>CERTIFIED</span><span>✓ OEKO-TEX® Standard 100</span></span>}</div>
           {selectedVariantLabel && <div className={styles.selectionSummary} aria-live="polite">
             <p><span>{copy.selectedLabel}:</span><strong>{selectedVariantLabel}</strong></p>
           </div>}

@@ -23,3 +23,11 @@ export function displayFabricWeight(product: Product, variant?: ProductVariant) 
     ? weight.replace(WEIGHT_MOMME_PATTERN, `(${momme})`)
     : `${weight} (${momme})`;
 }
+
+export function hasOekoTexCertification(product: Product) {
+  const productText = [product.title, product.handle, product.composition?.value, product.description]
+    .filter(Boolean)
+    .join(" ");
+
+  return !/dupioni/i.test(productText) && /silk/i.test(productText);
+}
