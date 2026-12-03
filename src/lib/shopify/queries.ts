@@ -2,6 +2,7 @@ export const PRODUCT_CARD_FRAGMENT = `#graphql
   fragment ProductCard on Product {
     id handle title description
     specialTag: metafield(namespace: "custom", key: "special_tag") { value type }
+    oekoTexCertified: metafield(namespace: "custom", key: "oeko_tex_certified") { value }
     featuredImage { url altText width height }
     priceRange { minVariantPrice { amount currencyCode } }
     options {
@@ -29,6 +30,7 @@ export const PRODUCT_QUERY = `#graphql
     product(handle: $handle) {
       id handle title description descriptionHtml
       featuredTitle: metafield(namespace: "custom", key: "featured_title") { value }
+      oekoTexCertified: metafield(namespace: "custom", key: "oeko_tex_certified") { value }
       composition: metafield(namespace: "custom", key: "composition") { value }
       fabricWeight: metafield(namespace: "custom", key: "weight") { value }
       fabricWidth: metafield(namespace: "custom", key: "width") { value }

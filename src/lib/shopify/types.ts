@@ -30,6 +30,7 @@ export type Product = {
   description: string;
   descriptionHtml?: string;
   featuredTitle?: { value: string } | null;
+  oekoTexCertified?: { value: string } | null;
   specialTag?: { value: string; type: string } | null;
   composition?: { value: string } | null;
   fabricWeight?: { value: string } | null;
