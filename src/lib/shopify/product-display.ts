@@ -29,5 +29,5 @@ export function hasOekoTexCertification(product: Product) {
     .filter(Boolean)
     .join(" ");
 
-  return !/dupioni/i.test(productText) && /silk/i.test(productText);
+  return !/dupi(?:on|oni)/i.test(productText) && /silk/i.test(productText);
 }
