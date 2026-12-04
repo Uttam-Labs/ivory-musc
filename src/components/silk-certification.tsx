@@ -8,9 +8,11 @@ export type SilkCertificationSettings = {
 export function SilkCertification({
   settings,
   compact = false,
+  pdp = false,
 }: {
   settings?: SilkCertificationSettings | null;
   compact?: boolean;
+  pdp?: boolean;
 }) {
   const heading = settings?.silkCertificationHeading?.trim() ?? "CERTIFIED";
   const labels = (settings?.silkCertificationLabels ?? "GOTS, OEKO-TEX Standard 100")
@@ -21,7 +23,7 @@ export function SilkCertification({
   if (!heading || !labels.length) return null;
 
   return (
-    <div className={`${styles.badge} ${compact ? styles.compact : ""}`}>
+    <div className={`${styles.badge} ${compact ? styles.compact : ""} ${pdp ? styles.pdpBadge : ""}`}>
       <span className={styles.heading}>{heading}</span>
       <span className={styles.labels}>
         {labels.map((label) => (

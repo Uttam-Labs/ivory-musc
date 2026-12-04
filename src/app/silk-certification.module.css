@@ -4,6 +4,9 @@
 .label{display:inline-flex;align-items:baseline;gap:.5rem;font-size:clamp(1.25rem,1.2vw,1.8rem);white-space:nowrap}
 .labelText{text-decoration:underline dotted;text-underline-offset:.35em}
 .compact{flex-basis:100%;align-items:flex-start;margin:1rem 0 0;text-align:left}.compact .labels{justify-content:flex-start}
+.pdpBadge{align-items:center;margin:0;text-align:center}.pdpBadge .labels{justify-content:center}
+.pdpBadge .heading{font-size:.72em;letter-spacing:.07em}
+.pdpBadge .label{font-size:clamp(1.05rem,1vw,1.35rem)}
 .compact .heading{font-size:.95rem}
 .compact .label{font-size:1.15rem}
 @media(max-width:767px){.badge{align-items:flex-start;margin-left:0;text-align:left}.labels{justify-content:flex-start}.compact{align-items:flex-start;text-align:left}.compact .labels{flex-wrap:nowrap;justify-content:flex-start;gap:.35rem .8rem}.compact .label{gap:.3rem;font-size:.92rem}}
