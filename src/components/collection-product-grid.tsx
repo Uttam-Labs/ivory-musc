@@ -392,7 +392,7 @@ function ProductQuickView({
               <div className={styles.priceRow}>
                 <strong>{variant ? formatMoney(variant.price) : formatMoney(product.priceRange.minVariantPrice)}</strong>
                 <span>{copy.perUnitLabel}</span>
-                {isOekoTexCertified(product) && <SilkCertification settings={certificationSettings} />}
+                {isOekoTexCertified(product) && <SilkCertification settings={certificationSettings} quickView />}
               </div>
               {selectedVariantLabel && (
                 <div className={styles.selectionSummary} aria-live="polite">

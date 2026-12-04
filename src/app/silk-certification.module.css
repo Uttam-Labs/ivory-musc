@@ -4,6 +4,9 @@
 .label{display:inline-flex;align-items:baseline;gap:.5rem;color:#706e6e;font-size:clamp(1.25rem,1.2vw,1.8rem);white-space:nowrap}
 .labelText{text-decoration:underline dotted;text-underline-offset:.35em}
 .compact{flex-basis:100%;align-items:flex-start;margin:1rem 0 0;text-align:left}.compact .labels{justify-content:flex-start}
+.quickViewBadge{margin-top:7px}
+.quickViewBadge .heading{font-size:1.2rem;font-weight:700;letter-spacing:normal}
+.quickViewBadge .label{font-size:1.2rem}
 .pdpBadge{display:grid;grid-template-rows:1.95rem auto;align-self:start;justify-items:center;align-items:center;gap:0;margin:7px 0 0;padding:0;text-align:center}
 .pdpBadge .labels{justify-content:center}
 .pdpBadge .heading{grid-row:1;align-self:center;font-size:1.3rem;font-weight:700;letter-spacing:.04em;line-height:1.5;white-space:nowrap}
@@ -11,4 +14,4 @@
 .pdpBadge .label{font-size:1.3rem}
 .compact .heading{font-size:.95rem}
 .compact .label{font-size:1.15rem}
-@media(max-width:767px){.badge{align-items:flex-start;margin-left:0;text-align:left}.pdpBadge{margin-top:4px}.labels{justify-content:flex-start}.compact{align-items:flex-start;text-align:left}.compact .labels{flex-wrap:nowrap;justify-content:flex-start;gap:.35rem .8rem}.compact .label{gap:.3rem;font-size:.92rem}}
+@media(max-width:767px){.badge{align-items:flex-start;margin-left:0;text-align:left}.quickViewBadge{margin-top:4px}.pdpBadge{margin-top:4px}.labels{justify-content:flex-start}.compact{align-items:flex-start;text-align:left}.compact .labels{flex-wrap:nowrap;justify-content:flex-start;gap:.35rem .8rem}.compact .label{gap:.3rem;font-size:.92rem}}
