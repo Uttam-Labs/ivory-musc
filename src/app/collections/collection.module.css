@@ -14,6 +14,8 @@
 .loadingImage{aspect-ratio:.746}
 .loadingLine{width:75%;height:1.8rem;margin-top:1.7rem}
 .loadingLineShort{width:42%;height:1.4rem;margin-top:1rem}
+
+
 @keyframes collectionLoading{to{background-position:-240% 0}}
 @media(max-width:1100px){.loadingGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.loadingGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5rem 1.6rem}}
@@ -56,3 +58,4 @@
   .selectionRow{align-items:baseline;justify-content:space-between;gap:.6rem}
   .moreColoursNote{flex:none;white-space:nowrap}
 }
+.collection-module__k0kYHG__priceRow .silk-certification-module__wlFjkq__heading{text-align: center !important;}
