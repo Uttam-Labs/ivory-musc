@@ -36,10 +36,8 @@
 .priceInformation{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem}
 .priceInformation strong{font-family:var(--secondary-font,serif);font-size:3.2rem;font-weight:400;line-height:1}
 .priceInformation span{color:#777;font-size:1.3rem}
-.priceRow .quickViewBadge{position:relative;display:grid;width:max-content;grid-template-rows:1.95rem auto;align-self:start;justify-items:center;align-items:center;gap:0;margin:7px 0 0;text-align:center}
-.priceRow .quickViewBadge .heading{position:absolute;top:.975rem;left:50%;grid-row:1;width:max-content !important;font-size:1.3rem;line-height:1.5;text-align:center !important;transform:translate(-50%,-50%);white-space:nowrap}
-.priceRow .quickViewBadge .labels{grid-row:2;width:max-content;flex-wrap:wrap;justify-content:center;gap:.15rem .8rem}
-.priceRow .quickViewBadge .label{font-size:1.3rem;gap:.35rem}
+.priceRow .pdpBadge{justify-self:center;margin:7px 0 0}
+.priceRow .pdpBadge .labels{flex-wrap:nowrap}
 .selectionRow{display:flex;align-items:center;justify-content:flex-start;gap:clamp(5rem,12vw,10rem);margin:0 0 2.2rem}
 .selectionRow .selectionSummary{margin:0}
 .selectionSummary span{font-weight:600}
@@ -51,11 +49,7 @@
   .priceInformation{gap:.6rem}
   .priceInformation strong{font-size:3.2rem}
   .priceInformation span{font-size:1.3rem;white-space:nowrap}
-  .priceRow .quickViewBadge{justify-self:center;margin:4px 0 0}
-  .priceRow .quickViewBadge .labels{flex-wrap:nowrap;gap:.3rem .6rem}
-  .priceRow .quickViewBadge .heading{font-size:1.3rem}
-  .priceRow .quickViewBadge .label{font-size:1.3rem;gap:.3rem}
+  .priceRow .pdpBadge{margin:4px 0 0}
   .selectionRow{align-items:baseline;justify-content:space-between;gap:.6rem}
   .moreColoursNote{flex:none;white-space:nowrap}
 }
-.collection-module__k0kYHG__priceRow .silk-certification-module__wlFjkq__heading{text-align: center !important;}
