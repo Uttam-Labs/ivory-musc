@@ -35,7 +35,7 @@
 .priceInformation strong{font-family:var(--secondary-font,serif);font-size:3.2rem;font-weight:400;line-height:1}
 .priceInformation span{color:#777;font-size:1.3rem}
 .priceRow .quickViewBadge{align-self:start;align-items:center;margin:7px 0 0;text-align:center}
-.priceRow .quickViewBadge .heading{font-size:1.3rem;line-height:1.5}
+.priceRow .quickViewBadge .heading{width:100%;font-size:1.3rem;line-height:1.5;text-align:center}
 .priceRow .quickViewBadge .labels{flex-wrap:wrap;justify-content:center;gap:.15rem .8rem}
 .priceRow .quickViewBadge .label{font-size:1.3rem;gap:.35rem}
 .selectionRow{display:flex;align-items:center;justify-content:flex-start;gap:clamp(5rem,12vw,10rem);margin:0 0 2.2rem}
