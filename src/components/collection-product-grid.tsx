@@ -390,14 +390,23 @@ function ProductQuickView({
                 <p className={styles.description}>{product.description}</p>
               ) : null}
               <div className={styles.priceRow}>
-                <strong>{variant ? formatMoney(variant.price) : formatMoney(product.priceRange.minVariantPrice)}</strong>
-                <span>{copy.perUnitLabel}</span>
+                <div className={styles.priceInformation}>
+                  <strong>{variant ? formatMoney(variant.price) : formatMoney(product.priceRange.minVariantPrice)}</strong>
+                  <span>{copy.perUnitLabel}</span>
+                </div>
                 {isOekoTexCertified(product) && <SilkCertification settings={certificationSettings} quickView />}
               </div>
-              {selectedVariantLabel && (
-                <div className={styles.selectionSummary} aria-live="polite">
-                  <span>{detailsSettings?.selectedLabel || "Selected"}:</span>
-                  <strong>{selectedVariantLabel}</strong>
+              {(selectedVariantLabel || (product.options || []).some((option) => isColorOption(option.name))) && (
+                <div className={styles.selectionRow} aria-live="polite">
+                  {selectedVariantLabel && (
+                    <div className={styles.selectionSummary}>
+                      <span>{detailsSettings?.selectedLabel || "Selected"}:</span>
+                      <strong>{selectedVariantLabel}</strong>
+                    </div>
+                  )}
+                  {(product.options || []).some((option) => isColorOption(option.name)) && (
+                    <p className={styles.moreColoursNote}>More colours available on request</p>
+                  )}
                 </div>
               )}
               {(product.options || []).filter((option) => option.name !== "Title").map((option) => (

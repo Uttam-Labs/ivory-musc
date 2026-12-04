@@ -29,18 +29,27 @@
 .swatchChoice{width:5.6rem;min-width:5.6rem;align-content:start}
 .swatchChoice small{display:block;width:100%;min-height:2.4em;max-width:none;overflow:visible;line-height:1.2;text-align:center;text-overflow:clip;white-space:normal;overflow-wrap:anywhere}
 
-/* Keep quick-view price and certification together at every viewport size. */
-.priceRow{flex-wrap:wrap;column-gap:1rem;row-gap:.35rem}
-.priceRow .quickViewBadge{flex:0 1 auto;align-self:center;margin:0 0 0 .4rem}
+/* Match the product detail price, certification, and colour note layout. */
+.priceRow{display:grid;grid-template-columns:max-content max-content;align-items:start;justify-content:start;column-gap:1.8rem;row-gap:.8rem;margin:2.7rem 0;color:var(--collection-accent)}
+.priceInformation{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem}
+.priceInformation strong{font-family:var(--secondary-font,serif);font-size:2.8rem;font-weight:400;line-height:1}
+.priceInformation span{color:#777;font-size:1.2rem}
+.priceRow .quickViewBadge{align-self:start;margin:7px 0 0}
 .priceRow .quickViewBadge .heading{font-size:1.2rem;line-height:1.3}
 .priceRow .quickViewBadge .labels{flex-wrap:wrap;gap:.15rem .8rem}
 .priceRow .quickViewBadge .label{font-size:1.2rem;gap:.35rem}
+.selectionRow{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;margin:0 0 2rem}
+.selectionRow .selectionSummary{margin:0}
+.moreColoursNote{margin:0;color:#706b67;font-size:1.1rem;line-height:1.4;text-align:right}
 
 @media(max-width:767px){
-  .priceRow{display:flex;align-items:center;column-gap:.6rem;row-gap:.5rem;margin:2rem 0}
-  .priceRow>strong{font-size:2.5rem}
-  .priceRow>span{font-size:1.1rem;white-space:nowrap}
-  .priceRow .quickViewBadge{flex:1 1 100%;margin:.3rem 0 0;align-self:flex-start}
-  .priceRow .quickViewBadge .labels{flex-wrap:nowrap;gap:.3rem .8rem}
+  .priceRow{grid-template-columns:max-content max-content;align-items:start;column-gap:.8rem;row-gap:.7rem;margin:2.7rem 0}
+  .priceInformation{gap:.6rem}
+  .priceInformation strong{font-size:2.5rem}
+  .priceInformation span{font-size:1.1rem;white-space:nowrap}
+  .priceRow .quickViewBadge{justify-self:center;margin:4px 0 0}
+  .priceRow .quickViewBadge .labels{flex-wrap:nowrap;gap:.3rem .6rem}
   .priceRow .quickViewBadge .label{font-size:1.1rem;gap:.3rem}
+  .selectionRow{align-items:baseline;gap:.6rem}
+  .moreColoursNote{flex:none;white-space:nowrap}
 }
