@@ -45,11 +45,12 @@
 .moreColoursNote{margin:0;color:#706b67;font-size:1.1rem;line-height:1.4;text-align:right}
 
 @media(max-width:767px){
-  .priceRow{grid-template-columns:max-content max-content;align-items:start;column-gap:.8rem;row-gap:.7rem;margin:2.7rem 0}
-  .priceInformation{gap:.6rem}
-  .priceInformation strong{font-size:3.2rem}
+  .priceRow{grid-template-columns:max-content minmax(0,1fr);align-items:start;column-gap:.6rem;row-gap:.5rem;margin:1.8rem 0}
+  .priceInformation{gap:.4rem}
+  .priceInformation strong{font-size:2.8rem}
   .priceInformation span{font-size:1.3rem;white-space:nowrap}
-  .priceRow .pdpBadge{margin:4px 0 0}
-  .selectionRow{align-items:baseline;justify-content:space-between;gap:.6rem}
+  .priceRow .pdpBadge{justify-self:start;min-width:0;margin:3px 0 0}
+  .priceRow .pdpBadge .labels{gap:.15rem .5rem}
+  .selectionRow{align-items:baseline;justify-content:space-between;gap:.6rem;margin-bottom:1.4rem}
   .moreColoursNote{flex:none;white-space:nowrap}
 }
