@@ -36,9 +36,9 @@
 .priceInformation{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem}
 .priceInformation strong{font-family:var(--secondary-font,serif);font-size:3.2rem;font-weight:400;line-height:1}
 .priceInformation span{color:#777;font-size:1.3rem}
-.priceRow .quickViewBadge{display:grid;grid-template-rows:1.95rem auto;align-self:start;justify-items:center;align-items:center;gap:0;margin:7px 0 0;text-align:center}
-.priceRow .quickViewBadge .heading{grid-row:1;align-self:center;justify-self:stretch;width:100% !important;font-size:1.3rem;line-height:1.5;text-align:center !important}
-.priceRow .quickViewBadge .labels{grid-row:2;flex-wrap:wrap;justify-content:center;gap:.15rem .8rem}
+.priceRow .quickViewBadge{position:relative;display:grid;width:max-content;grid-template-rows:1.95rem auto;align-self:start;justify-items:center;align-items:center;gap:0;margin:7px 0 0;text-align:center}
+.priceRow .quickViewBadge .heading{position:absolute;top:.975rem;left:50%;grid-row:1;width:max-content !important;font-size:1.3rem;line-height:1.5;text-align:center !important;transform:translate(-50%,-50%);white-space:nowrap}
+.priceRow .quickViewBadge .labels{grid-row:2;width:max-content;flex-wrap:wrap;justify-content:center;gap:.15rem .8rem}
 .priceRow .quickViewBadge .label{font-size:1.3rem;gap:.35rem}
 .selectionRow{display:flex;align-items:center;justify-content:flex-start;gap:clamp(5rem,12vw,10rem);margin:0 0 2.2rem}
 .selectionRow .selectionSummary{margin:0}
