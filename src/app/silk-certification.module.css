@@ -4,7 +4,7 @@
 .label{display:inline-flex;align-items:baseline;gap:.5rem;font-size:clamp(1.25rem,1.2vw,1.8rem);white-space:nowrap}
 .labelText{text-decoration:underline dotted;text-underline-offset:.35em}
 .compact{flex-basis:100%;align-items:flex-start;margin:1rem 0 0;text-align:left}.compact .labels{justify-content:flex-start}
-.pdpBadge{display:grid;grid-template-rows:1.95rem auto;align-self:start;justify-items:center;align-items:center;gap:0;margin:0;padding:0;text-align:center}
+.pdpBadge{display:grid;grid-template-rows:1.95rem auto;align-self:start;justify-items:center;align-items:center;gap:0;margin:4px 0 0;padding:0;text-align:center}
 .pdpBadge .labels{justify-content:center}
 .pdpBadge .heading{grid-row:1;align-self:center;font-size:1.3rem;font-weight:700;letter-spacing:.04em;line-height:1.5;white-space:nowrap}
 .pdpBadge .labels{grid-row:2}
