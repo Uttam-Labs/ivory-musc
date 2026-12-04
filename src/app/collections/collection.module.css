@@ -49,8 +49,8 @@
   .priceInformation{gap:.4rem}
   .priceInformation strong{font-size:2.8rem}
   .priceInformation span{font-size:1.3rem;white-space:nowrap}
-  .priceRow .pdpBadge{justify-self:start;min-width:0;margin:3px 0 0}
-  .priceRow .pdpBadge .labels{gap:.15rem .5rem}
+  .priceRow .pdpBadge{justify-self:start;width:max-content;margin:3px 0 0}
+  .priceRow .pdpBadge .labels{display:flex;flex-wrap:nowrap !important;width:max-content;gap:.15rem .5rem}
   .selectionRow{align-items:baseline;justify-content:space-between;gap:.6rem;margin-bottom:1.4rem}
   .moreColoursNote{flex:none;white-space:nowrap}
 }
