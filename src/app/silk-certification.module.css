@@ -8,11 +8,11 @@
 .quickViewBadge .heading{grid-row:1;align-self:center;justify-self:stretch;width:100%;font-size:1.3rem;font-weight:700;letter-spacing:.04em;line-height:1.5;text-align:center;white-space:nowrap}
 .quickViewBadge .labels{grid-row:2;display:flex;width:max-content;flex-wrap:nowrap;justify-content:center;gap:.15rem .5rem;white-space:nowrap}
 .quickViewBadge .label{font-size:1.3rem;gap:.3rem}
-.pdpBadge{display:grid;grid-template-rows:1.95rem auto;align-self:start;justify-items:center;align-items:center;gap:0;margin:7px 0 0 1.2rem;padding:0;text-align:center}
+.pdpBadge{display:grid;grid-template-rows:1.95rem auto;align-self:start;justify-items:center;align-items:center;gap:0;margin:7px 0 0 2.2rem;padding:0;text-align:center}
 .pdpBadge .labels{justify-content:center}
 .pdpBadge .heading{grid-row:1;align-self:center;font-size:1.3rem;font-weight:700;letter-spacing:.04em;line-height:1.5;white-space:nowrap}
 .pdpBadge .labels{grid-row:2}
-.pdpBadge .label{font-size:1.3rem}
+.pdpBadge .label{font-size:1.1rem}
 .compact .heading{font-size:.95rem}
 .compact .label{font-size:1.15rem}
-@media(max-width:767px){.badge{align-items:flex-start;margin-left:0;text-align:left}.quickViewBadge{margin:3px 0 0}.quickViewBadge .heading{align-self:center}.pdpBadge{width:max-content;max-width:100%;margin:4px 0 0;justify-self:start}.pdpBadge .labels{width:max-content;flex-wrap:nowrap;justify-content:flex-start;gap:.2rem .4rem}.pdpBadge .label{font-size:1rem;gap:.25rem}.compact{align-items:flex-start;text-align:left}.compact .labels{flex-wrap:nowrap;justify-content:flex-start;gap:.35rem .8rem}.compact .label{gap:.3rem;font-size:.92rem}}
+@media(max-width:767px){.badge{align-items:flex-start;margin-left:0;text-align:left}.quickViewBadge{margin:3px 0 0}.quickViewBadge .heading{align-self:center}.pdpBadge{width:max-content;max-width:100%;margin:4px 0 0 .8rem;justify-self:start}.pdpBadge .labels{width:max-content;flex-wrap:nowrap;justify-content:flex-start;gap:.2rem .4rem}.pdpBadge .label{font-size:.9rem;gap:.2rem}.compact{align-items:flex-start;text-align:left}.compact .labels{flex-wrap:nowrap;justify-content:flex-start;gap:.35rem .8rem}.compact .label{gap:.3rem;font-size:.92rem}}
