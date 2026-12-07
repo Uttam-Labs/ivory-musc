@@ -4,7 +4,7 @@
 .label{display:inline-flex;align-items:baseline;gap:.5rem;color:#706e6e;font-size:clamp(1.25rem,1.2vw,1.8rem);white-space:nowrap}
 .labelText{text-decoration:underline dotted;text-underline-offset:.35em}
 .compact{flex-basis:100%;align-items:flex-start;margin:1rem 0 0;text-align:left}.compact .labels{justify-content:flex-start}
-.quickViewBadge{display:grid;width:max-content;grid-template-rows:1.95rem auto;align-self:start;justify-self:start;justify-items:center;align-items:center;gap:0;margin:7px 0 0 calc(1rem + 50px);text-align:center}
+.quickViewBadge{display:grid;width:max-content;grid-template-rows:1.95rem auto;align-self:start;justify-self:start;justify-items:center;align-items:center;gap:0;margin:7px 0 0 calc(3.2rem + 50px);text-align:center}
 .quickViewBadge .heading{grid-row:1;align-self:center;justify-self:stretch;width:100%;font-size:1.3rem;font-weight:700;letter-spacing:.04em;line-height:1.5;text-align:center;white-space:nowrap}
 .quickViewBadge .labels{grid-row:2;display:flex;width:max-content;flex-wrap:nowrap;justify-content:center;gap:.15rem .5rem;white-space:nowrap}
 .quickViewBadge .label{font-size:1.1rem;gap:.3rem}
